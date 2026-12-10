@@ -120,21 +120,58 @@ function main(config) {
   config["proxy-groups"] = groups;
 
   config["dns"] = fine ? {
-    enable:true,ipv6:false,"enhanced-mode":"fake-ip","fake-ip-range":"198.18.0.1/16",
-    "fake-ip-filter-mode":"blacklist",
-    "fake-ip-filter":["+.lan","+.local","+.home.arpa","localhost.ptlogin2.qq.com","time.*.com","ntp.*.com","+.pool.ntp.org","+.msftconnecttest.com","+.msftncsi.com"],
-    "default-nameserver":["223.5.5.5","119.29.29.29"],
-    "proxy-server-nameserver":["https://223.5.5.5/dns-query","https://1.1.1.1/dns-query","https://8.8.8.8/dns-query"],
-    "direct-nameserver":["223.5.5.5","119.29.29.29"],
-    "direct-nameserver-follow-policy":false,
-    nameserver:["https://1.1.1.1/dns-query","https://8.8.8.8/dns-query"]
-  } : {
-    enable:true,ipv6:false,"enhanced-mode":"fake-ip","fake-ip-range":"198.18.0.1/16",
-    "fake-ip-filter-mode":"blacklist",
-    "fake-ip-filter":["+.lan","+.local","+.home.arpa","localhost.ptlogin2.qq.com","time.*.com","ntp.*.com","+.pool.ntp.org","+.msftconnecttest.com","+.msftncsi.com"],
-    "default-nameserver":["223.5.5.5","119.29.29.29"],
-    "proxy-server-nameserver":["https://223.5.5.5/dns-query","https://1.1.1.1/dns-query","https://8.8.8.8/dns-query"],
-    nameserver:["223.5.5.5","119.29.29.29"]
+    
+  // Hrules Strict DNS - FlClash / Mihomo
+  config["dns"] = {
+    enable: true,
+    ipv6: false,
+    
+    // Fake-IP
+    "enhanced-mode": "fake-ip",
+    "fake-ip-range": "198.18.0.1/16",
+    "fake-ip-filter-mode": "blacklist",
+    "fake-ip-filter": [
+      "+.lan",
+      "+.local",
+      "+.home.arpa",
+      "localhost.ptlogin2.qq.com",
+      "time.*.com",
+      "ntp.*.com",
+      "+.pool.ntp.org",
+      "+.msftconnecttest.com",
+      "+.msftncsi.com"
+    ],
+
+    // DNS 连接遵循 Hrules 路由规则
+    "respect-rules": true,
+
+    // DNS 引导服务器
+    "default-nameserver": [
+      "223.5.5.5",
+      "119.29.29.29"
+    ],
+
+    // 代理节点域名专用 DNS
+    "proxy-server-nameserver": [
+      "https://1.1.1.1/dns-query",
+      "https://8.8.8.8/dns-query"
+    ],
+
+    // 国内域名使用国内加密 DNS
+    "nameserver-policy": {
+      "geosite:cn": [
+        "https://dns.alidns.com/dns-query",
+        "https://doh.pub/dns-query"
+      ]
+    },
+
+    // 国外默认加密 DNS
+    "nameserver": [
+      "https://1.1.1.1/dns-query",
+      "https://8.8.8.8/dns-query"
+    ]
+  };
+
   };
 
   const providers = Object.assign({}, config["rule-providers"] || {});
