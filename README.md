@@ -9,12 +9,12 @@
 
 ## 安装
 
-### Clash Verge Rev
+### Clash Verge Rev/Flcash
 
 在目标订阅中打开 **Subscription Extension Script / 订阅扩展脚本**，复制对应 JS 的完整内容，粘贴、保存并重新更新订阅。
 
-- **标准版 Standard：
-- **精细版 Fine-grained：
+- **标准版 Standard**
+- **精细版 Fine-grained**
 ```text
 https://raw.githubusercontent.com/Mjdjz/V-rules/refs/heads/main/mihomo/editions/vrules-strict.js
 ```
