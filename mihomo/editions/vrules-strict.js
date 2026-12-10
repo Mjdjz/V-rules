@@ -1,11 +1,7 @@
-// GENERATED from Hrules Core edition contract. Do not edit directly.
-// Hrules Mihomo Fine-grained / 精细版
+// 精细版
 const HRULES_EDITION = "strict";
 const HRULES_EDITION_SPEC = {"system_groups":[],"region_groups":true,"same_region_failover":false,"scene_groups":["sensitive_ai","crypto_account","us_banking_account","brokerage_account","financial_account","general_ai","youtube_media","mainstream_proxy","apple_global"],"scene_granularity":"fine","sensitive_exit_policy":"manual_region_or_node"};
 
-// Hrules Clash Verge Rev Subscription Adapter v0.2
-// Hrules owns its routing topology and terminal catch-all. The active profile
-// continues to own nodes, providers, TUN, ports and credentials.
 
 function main(config) {
   const edition = (typeof HRULES_EDITION !== "undefined") ? HRULES_EDITION : "strict";
@@ -123,23 +119,58 @@ function main(config) {
   groups.push(sceneGroup("🚀 漏网之鱼 [自选]",sceneCandidates.length ? sceneCandidates : exact));
   config["proxy-groups"] = groups;
 
-  config["dns"] = fine ? {
-    enable:true,ipv6:false,"enhanced-mode":"fake-ip","fake-ip-range":"198.18.0.1/16",
-    "fake-ip-filter-mode":"blacklist",
-    "fake-ip-filter":["+.lan","+.local","+.home.arpa","localhost.ptlogin2.qq.com","time.*.com","ntp.*.com","+.pool.ntp.org","+.msftconnecttest.com","+.msftncsi.com"],
-    "default-nameserver":["223.5.5.5","119.29.29.29"],
-    "proxy-server-nameserver":["https://223.5.5.5/dns-query","https://1.1.1.1/dns-query","https://8.8.8.8/dns-query"],
-    "direct-nameserver":["223.5.5.5","119.29.29.29"],
-    "direct-nameserver-follow-policy":false,
-    nameserver:["https://1.1.1.1/dns-query","https://8.8.8.8/dns-query"]
-  } : {
-    enable:true,ipv6:false,"enhanced-mode":"fake-ip","fake-ip-range":"198.18.0.1/16",
-    "fake-ip-filter-mode":"blacklist",
-    "fake-ip-filter":["+.lan","+.local","+.home.arpa","localhost.ptlogin2.qq.com","time.*.com","ntp.*.com","+.pool.ntp.org","+.msftconnecttest.com","+.msftncsi.com"],
-    "default-nameserver":["223.5.5.5","119.29.29.29"],
-    "proxy-server-nameserver":["https://223.5.5.5/dns-query","https://1.1.1.1/dns-query","https://8.8.8.8/dns-query"],
-    nameserver:["223.5.5.5","119.29.29.29"]
+  
+  // Hrules Strict DNS - FlClash / Mihomo
+  config["dns"] = {
+    enable: true,
+    ipv6: false,
+
+    // Fake-IP
+    "enhanced-mode": "fake-ip",
+    "fake-ip-range": "198.18.0.1/16",
+    "fake-ip-filter-mode": "blacklist",
+    "fake-ip-filter": [
+      "+.lan",
+      "+.local",
+      "+.home.arpa",
+      "localhost.ptlogin2.qq.com",
+      "time.*.com",
+      "ntp.*.com",
+      "+.pool.ntp.org",
+      "+.msftconnecttest.com",
+      "+.msftncsi.com"
+    ],
+
+    // DNS 连接遵循 Hrules 路由规则
+    "respect-rules": true,
+
+    // DNS 引导服务器
+    "default-nameserver": [
+      "223.5.5.5",
+      "119.29.29.29"
+    ],
+
+    // 代理节点域名专用 DNS
+    "proxy-server-nameserver": [
+      "https://1.1.1.1/dns-query",
+      "https://8.8.8.8/dns-query"
+    ],
+
+    // 国内域名使用国内加密 DNS
+    "nameserver-policy": {
+      "geosite:cn": [
+        "https://dns.alidns.com/dns-query",
+        "https://doh.pub/dns-query"
+      ]
+    },
+
+    // 国外默认加密 DNS
+    "nameserver": [
+      "https://1.1.1.1/dns-query",
+      "https://8.8.8.8/dns-query"
+    ]
   };
+
 
   const providers = Object.assign({}, config["rule-providers"] || {});
   const defs = [
