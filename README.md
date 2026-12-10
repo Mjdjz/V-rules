@@ -2,10 +2,10 @@
 
 | 客户端 / 接入方式 | 
 | --- | --- | --- |
-| **Clash Verge Rev** | ✅ Available | 
-| **3X-UI 全局路由规则 → Mihomo** | ✅ Available | 
-| **Shadowrocket** | ✅ Available | 
-| **v2rayN** | 🧪 Beta | 直连 / 代理分流；可选用同名策略组让 AI、金融、流媒体走固定出口 |
+**| Clash Verge Rev** | ✅ Available | 
+**| 3X-UI 全局路由规则 → Mihomo** | ✅ Available | 
+**| Shadowrocket** | ✅ Available | 
+**| v2rayN** | 🧪 Beta | 直连 / 代理分流；可选用同名策略组让 AI、金融、流媒体走固定出口 |
 
 
 ## 安装
