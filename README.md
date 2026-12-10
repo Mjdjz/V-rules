@@ -15,7 +15,7 @@
 在目标订阅中打开 **Subscription Extension Script / 订阅扩展脚本**，复制对应 JS 的完整内容，粘贴、保存并重新更新订阅。
 
 - **标准版 Standard：** [打开 / 复制 JS]()
-- **精细版 Fine-grained：*https://raw.githubusercontent.com/Mjdjz/V-rules/refs/heads/main/mihomo/editions/vrules-strict.js* [打开 / 复制 JS]()
+- **精细版 Fine-grained：** [打开 / 复制 JS](https://raw.githubusercontent.com/Mjdjz/V-rules/refs/heads/main/mihomo/editions/vrules-strict.js)
 
 标准版适合大多数用户；精细版进一步拆分 Apple / iCloud、银行、证券 / 券商、支付 / 跨境金融、虚拟货币等出口。
 
